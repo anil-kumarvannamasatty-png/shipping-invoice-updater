@@ -523,8 +523,15 @@ const excelInput = document.getElementById('excelFile');
 const excelDrop = document.getElementById('excelDrop');
 const excelList = document.getElementById('excelList');
 
-excelInput.addEventListener('change', e => {
-  if (e.target.files[0]) setExcel(e.target.files[0]);
+excelInput.addEventListener('change', function(e) {
+  console.log('Excel file selected:', e.target.files);
+  if (e.target.files && e.target.files.length > 0) {
+    setExcel(e.target.files[0]);
+  }
+});
+
+excelDrop.addEventListener('click', function(e) {
+  if (e.target !== excelInput) excelInput.click();
 });
 
 ['dragover','dragleave','drop'].forEach(evt => {
